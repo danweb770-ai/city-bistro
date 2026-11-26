@@ -1,0 +1,443 @@
+:root {
+  --bg-paper: #faf6f0;
+  --bg-card: #fffdf9;
+  --bg-warm: #f2ebe0;
+  --ink-brown: #4b3a32;
+  --ink-dark: #251d19;
+  --ink-muted: #6e5d54;
+  --accent-red: #890222;
+  --accent-red-hover: #a8062d;
+  --border-soft: #e4d9ca;
+  --radius: 14px;
+  --shadow-soft: 0 4px 20px rgba(75, 58, 50, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--ink-dark);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Dezentes Hintergrund-Wasserzeichen */
+.bg-watermark {
+  position: fixed;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(88vw, 560px);
+  height: auto;
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.page-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 0 18px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.brand-logo {
+  width: 148px;
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.tagline-script {
+  font-family: "Caveat", cursive;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--accent-red);
+  margin: 0 0 2px;
+  line-height: 1.15;
+}
+
+.site-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.75rem, 5vw, 2.35rem);
+  font-weight: 700;
+  color: var(--ink-brown);
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.quick-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-warm);
+  color: var(--ink-brown);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3d7a47;
+}
+
+.status-dot.closed {
+  background: var(--accent-red);
+}
+
+/* Hinweis-Banner für Vorschau-Preise */
+.preview-notice {
+  margin: 18px 0 0;
+  padding: 10px 14px;
+  background: #f5ebd9;
+  border: 1px solid #e2cfa9;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  color: var(--ink-brown);
+  text-align: center;
+}
+
+/* Sticky Navigation & Suche */
+.menu-controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 246, 240, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 12px 0 10px;
+  margin: 12px -4px 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 4px 8px;
+  scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  color: var(--ink-brown);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--ink-brown);
+}
+
+.tab-btn.active {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #ffffff;
+}
+
+.search-wrap {
+  padding: 0 4px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 9px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--bg-card);
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--ink-dark);
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent-red);
+}
+
+/* Speisekarten-Kategorien */
+.menu-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.section-head {
+  border-bottom: 2px solid var(--bg-warm);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--ink-brown);
+  margin: 0 0 2px;
+}
+
+.section-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-item {
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border-soft);
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.item-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink-dark);
+}
+
+.item-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: var(--bg-warm);
+  color: var(--accent-red);
+  vertical-align: middle;
+}
+
+.item-price {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--accent-red);
+  white-space: nowrap;
+}
+
+.item-desc {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--ink-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+}
+
+/* Handwerker- & Info-Karten */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+@media (min-width: 640px) {
+  .info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.info-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.info-card h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.15rem;
+  margin: 0 0 8px;
+  color: var(--ink-brown);
+}
+
+.info-card p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.hours-table td {
+  padding: 4px 0;
+}
+
+.hours-table td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent-red);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-red-hover);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-soft);
+  color: var(--ink-brown);
+  background: var(--bg-paper);
+}
+
+.btn-outline:hover {
+  border-color: var(--ink-brown);
+}
+
+.lunch-banner {
+  margin-top: 18px;
+  background: linear-gradient(135deg, #4b3a32 0%, #3a2b24 100%);
+  color: #fffdf9;
+  border-radius: var(--radius);
+  padding: 20px 18px;
+}
+
+.lunch-banner h3 {
+  font-family: "Fraunces", Georgia, serif;
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+}
+
+.lunch-banner p {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: #eadfd3;
+}
+
+.lunch-banner .btn-outline {
+  background: transparent;
+  color: #fffdf9;
+  border-color: rgba(255, 253, 249, 0.38);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-soft);
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--ink-brown);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  color: var(--accent-red);
+  text-decoration: underline;
+}
