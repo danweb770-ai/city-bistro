@@ -8,11 +8,33 @@ const statusDotEl = document.getElementById("open-status-dot");
 let menuData = { categories: [] };
 let activeCategory = "all";
 
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function updateOpenStatus() {
   if (!statusTextEl || !statusDotEl) return;
-  const now = new Date();
-  const day = now.getDay(); // 0=So, 1=Mo..5=Fr, 6=Sa
-  const minutes = now.getHours() * 60 + now.getMinutes();
+
+  // Immer nach deutscher Ortszeit (Munster / Europe/Berlin) berechnen
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Berlin",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date());
+
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const day = weekdayMap[map.weekday] ?? new Date().getDay();
+  const hour = Number(map.hour === "24" ? 0 : map.hour);
+  const minute = Number(map.minute);
+  const minutes = hour * 60 + minute;
 
   let isOpen = false;
   if (day >= 1 && day <= 5) {
@@ -22,7 +44,7 @@ function updateOpenStatus() {
   }
 
   if (isOpen) {
-    statusTextEl.textContent = "Jetzt geöffnet";
+    statusTextEl.textContent = day === 6 ? "Jetzt geöffnet · bis 14:00 Uhr" : "Jetzt geöffnet · bis 17:00 Uhr";
     statusDotEl.classList.remove("closed");
   } else {
     statusTextEl.textContent = day === 0 ? "Sonntags geschlossen" : "Derzeit geschlossen";
@@ -39,7 +61,7 @@ function renderTabs() {
   tabsContainer.innerHTML = buttons
     .map(
       (btn) =>
-        `<button class="tab-btn ${btn.id === activeCategory ? "active" : ""}" data-cat="${btn.id}" type="button">${btn.name}</button>`
+        `<button class="tab-btn ${btn.id === activeCategory ? "active" : ""}" data-cat="${escapeHtml(btn.id)}" type="button">${escapeHtml(btn.name)}</button>`
     )
     .join("");
 
@@ -77,10 +99,10 @@ function renderMenu() {
   menuContainer.innerHTML = filteredCategories
     .map(
       (cat) => `
-      <section class="menu-section" id="${cat.id}">
+      <section class="menu-section" id="${escapeHtml(cat.id)}">
         <div class="section-head">
-          <h2 class="section-title">${cat.name}</h2>
-          ${cat.subtitle ? `<p class="section-sub">${cat.subtitle}</p>` : ""}
+          <h2 class="section-title">${escapeHtml(cat.name)}</h2>
+          ${cat.subtitle ? `<p class="section-sub">${escapeHtml(cat.subtitle)}</p>` : ""}
         </div>
         <ul class="menu-list">
           ${cat.items
@@ -88,13 +110,13 @@ function renderMenu() {
               (item) => `
             <li class="menu-item">
               <div class="item-top">
-                <span class="item-name">
-                  ${item.name}
-                  ${item.tag ? `<span class="item-tag">${item.tag}</span>` : ""}
-                </span>
-                <span class="item-price">${item.price}</span>
+                <div class="item-title-group">
+                  <span class="item-name">${escapeHtml(item.name)}</span>
+                  ${item.tag ? `<span class="item-tag">${escapeHtml(item.tag)}</span>` : ""}
+                </div>
+                <span class="item-price">${escapeHtml(item.price)}</span>
               </div>
-              ${item.description ? `<p class="item-desc">${item.description}</p>` : ""}
+              ${item.description ? `<p class="item-desc">${escapeHtml(item.description)}</p>` : ""}
             </li>
           `
             )
