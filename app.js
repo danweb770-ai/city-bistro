@@ -92,9 +92,12 @@ function renderMenu() {
     .filter((cat) => cat.items.length > 0);
 
   if (filteredCategories.length === 0) {
+    menuContainer.classList.remove("is-single");
     menuContainer.innerHTML = `<div class="empty-state">Keine passenden Einträge gefunden.</div>`;
     return;
   }
+
+  menuContainer.classList.toggle("is-single", filteredCategories.length === 1);
 
   menuContainer.innerHTML = filteredCategories
     .map(
