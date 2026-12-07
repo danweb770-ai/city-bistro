@@ -36,18 +36,14 @@ function updateOpenStatus() {
   const minute = Number(map.minute);
   const minutes = hour * 60 + minute;
 
-  let isOpen = false;
-  if (day >= 1 && day <= 5) {
-    isOpen = minutes >= 7 * 60 && minutes < 17 * 60;
-  } else if (day === 6) {
-    isOpen = minutes >= 8 * 60 && minutes < 14 * 60;
-  }
+  const closeHour = day === 2 ? 14 : 19;
+  const isOpen = minutes >= 7 * 60 && minutes < closeHour * 60;
 
   if (isOpen) {
-    statusTextEl.textContent = day === 6 ? "Jetzt geöffnet · bis 14:00 Uhr" : "Jetzt geöffnet · bis 17:00 Uhr";
+    statusTextEl.textContent = `Jetzt geöffnet · bis ${closeHour}:00 Uhr`;
     statusDotEl.classList.remove("closed");
   } else {
-    statusTextEl.textContent = day === 0 ? "Sonntags geschlossen" : "Derzeit geschlossen";
+    statusTextEl.textContent = "Derzeit geschlossen · täglich ab 07:00 Uhr";
     statusDotEl.classList.add("closed");
   }
 }
@@ -117,7 +113,7 @@ function renderMenu() {
                   <span class="item-name">${escapeHtml(item.name)}</span>
                   ${item.tag ? `<span class="item-tag">${escapeHtml(item.tag)}</span>` : ""}
                 </div>
-                <span class="item-price">${escapeHtml(item.price)}</span>
+                ${item.price ? `<span class="item-price">${escapeHtml(item.price)}</span>` : ""}
               </div>
               ${item.description ? `<p class="item-desc">${escapeHtml(item.description)}</p>` : ""}
             </li>

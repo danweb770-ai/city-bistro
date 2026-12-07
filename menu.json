@@ -1,116 +1,243 @@
 {
-  "notice": "Hinweis: Dies ist eine Vorschau-Karte. Die finalen Gerichte und Preise werden in Kürze ergänzt.",
   "categories": [
     {
-      "id": "fruehstueck",
-      "name": "Frühstück",
-      "subtitle": "Ab 07:00 Uhr (Sa ab 08:00 Uhr) · Auch zum Mitnehmen",
+      "id": "backwaren",
+      "name": "Backwaren",
+      "subtitle": "Täglich frisch gebacken",
       "items": [
         {
-          "name": "Belegtes Brötchen Klassik",
-          "description": "Frisches Bäckerbrötchen nach Wahl mit Gouda, Salami, Schinken oder Ei",
-          "price": "3,20 €",
-          "tag": "Beliebt"
+          "name": "Weizenbrötchen",
+          "price": "0,49 €"
         },
         {
-          "name": "Rührei-Brötchen",
-          "description": "Warmes Rührei aus zwei Eiern auf knusprigem Brötchen mit Schnittlauch",
-          "price": "3,80 €"
+          "name": "Weltmeisterbrötchen",
+          "price": "0,59 €"
         },
         {
-          "name": "Süßes Frühstücksbrötchen",
-          "description": "Mit Butter und hausgemachter Marmelade oder Honig",
-          "price": "2,50 €",
-          "tag": "Vegetarisch"
+          "name": "Kartoffelbrötchen",
+          "price": "0,69 €"
         },
         {
-          "name": "Kleines Bistro-Frühstück",
-          "description": "2 Brötchen, Butter, Wurst- & Käseauswahl, Marmelade und 1 Tasse Filterkaffee",
-          "price": "7,90 €"
+          "name": "Laugenspitz",
+          "price": "0,99 €"
+        },
+        {
+          "name": "Croissant",
+          "price": "0,89 €"
+        },
+        {
+          "name": "Laugenbrezel",
+          "price": "0,69 €"
+        },
+        {
+          "name": "Franzbrötchen",
+          "price": "0,99 €"
+        },
+        {
+          "name": "Apfel- / Kirschtaschen",
+          "price": "0,99 €"
+        },
+        {
+          "name": "Kuchenstücke",
+          "price": "ab 2,50 €"
         }
       ]
     },
     {
-      "id": "mittagstisch",
-      "name": "Warmer Mittagstisch",
-      "subtitle": "Täglich frisch zubereitet · Große Portionen zu fairen Preisen",
+      "id": "belegte-broetchen",
+      "name": "Belegte Brötchen",
+      "subtitle": "Frisch belegt · Auch zum Mitnehmen",
       "items": [
         {
-          "name": "Schnitzel Wiener Art",
-          "description": "Knusprig gebraten, wahlweise mit Pommes frites oder Kartoffelsalat",
-          "price": "9,90 €",
-          "tag": "Klassiker"
+          "name": "Halbes Brötchen",
+          "price": "ab 1,70 €"
         },
         {
-          "name": "Hausgemachte Pelmeni",
-          "description": "Traditionell gefüllte Teigtaschen nach russischer Art mit Schmand",
-          "price": "8,50 €",
-          "tag": "Spezialität"
+          "name": "Ganzes Brötchen",
+          "price": "ab 2,60 €"
         },
         {
-          "name": "Gefüllte Piroggen (2 Stück)",
-          "description": "Goldbraun gebacken, wahlweise herzhaft mit Fleisch oder Kartoffel-Zwiebel",
-          "price": "5,40 €"
+          "name": "Ei-Brötchen",
+          "price": "ab 3,00 €"
         },
         {
-          "name": "Tagessuppe / Herzhafter Eintopf",
-          "description": "Täglich wechselnd, serviert mit einer Scheibe frischem Brot",
-          "price": "5,90 €"
+          "name": "Matjesbrötchen",
+          "price": "ab 3,50 €"
+        },
+        {
+          "name": "Schnitzelbrötchen",
+          "price": "ab 3,50 €"
+        },
+        {
+          "name": "Frikadellenbrötchen",
+          "price": "ab 3,50 €"
         }
       ]
     },
     {
-      "id": "kuchen",
-      "name": "Kuchen & Backwaren",
-      "subtitle": "Hausgemacht & täglich wechselnd · Perfekt zur Kaffeepause",
+      "id": "fruehstuecksangebot",
+      "name": "Frühstücksangebot",
+      "subtitle": "Für einen guten Start in den Tag",
       "items": [
         {
-          "name": "Stück Obstkuchen der Saison",
-          "description": "Frisch gebacken mit Streuseln, auf Wunsch mit Schlagsahne",
-          "price": "3,40 €"
-        },
-        {
-          "name": "Tortenstück (wechselnde Auswahl)",
-          "description": "Cremige Sahne- oder Schokoladentorte aus eigener Backstube",
-          "price": "3,90 €"
-        },
-        {
-          "name": "Buttercroissant",
-          "description": "Goldbraun und blättrig, frisch aus dem Ofen",
-          "price": "2,20 €",
-          "tag": "Vegetarisch"
+          "name": "Frühstücksplatte",
+          "description": "Aufschnittplatte mit 2 Brötchen nach Wahl + warmes Getränk",
+          "price": "7,50 €"
         }
       ]
     },
     {
-      "id": "getraenke",
-      "name": "Kaffee & Getränke",
-      "subtitle": "Heißgetränke auch zum Mitnehmen",
+      "id": "warme-speisen",
+      "name": "Warme Speisen",
+      "subtitle": "Herzhaft & frisch zubereitet",
       "items": [
         {
-          "name": "Filterkaffee (Tasse / Becher)",
-          "description": "Frisch gebrüht, aromatisch & mild",
-          "price": "2,40 € / 2,90 €"
+          "name": "Piroschki",
+          "price": "2,00 €"
         },
         {
-          "name": "Cappuccino",
-          "description": "Espresso mit feinporigem Milchschaum",
-          "price": "3,20 €"
+          "name": "Tscheburek",
+          "price": "3,50 €"
         },
         {
-          "name": "Latte Macchiato",
-          "description": "Im hohen Glas serviert",
-          "price": "3,60 €"
+          "name": "Pelmeni",
+          "description": "Pute, Schwein oder Gemischt (Rind + Schwein) · Regulär / Groß",
+          "price": "8,50 € / 10,50 €"
         },
         {
-          "name": "Tee (verschiedene Sorten)",
-          "description": "Schwarztee, Pfefferminze, Kamille oder Früchte",
+          "name": "Wareniki mit Kartoffelfüllung",
+          "description": "Regulär / Groß",
+          "price": "7,50 € / 9,50 €"
+        },
+        {
+          "name": "Wechselnde Tagesgerichte"
+        }
+      ]
+    },
+    {
+      "id": "salate",
+      "name": "Salate",
+      "subtitle": "Frisch zubereitet",
+      "items": [
+        {
+          "name": "Möhrensalat",
+          "price": "3,00 €"
+        },
+        {
+          "name": "Gurkensalat",
+          "price": "3,00 €"
+        },
+        {
+          "name": "Olivier",
+          "price": "3,00 €"
+        },
+        {
+          "name": "Kartoffelsalat",
+          "price": "3,00 €"
+        }
+      ]
+    },
+    {
+      "id": "frischer-fisch",
+      "name": "Frischer Fisch",
+      "subtitle": "Geräucherte Spezialitäten & Matjes · Preise je kg",
+      "items": [
+        {
+          "name": "Butterfisch",
+          "description": "Kalt geräuchert",
+          "price": "28,00 € / kg"
+        },
+        {
+          "name": "Seehecht",
+          "description": "Heiß geräuchert",
+          "price": "13,00 € / kg"
+        },
+        {
+          "name": "Lachsforelle",
+          "description": "Kalt geräuchert",
+          "price": "25,00 € / kg"
+        },
+        {
+          "name": "Lachsforellenstreifen",
+          "description": "Kalt geräuchert",
+          "price": "20,00 € / kg"
+        },
+        {
+          "name": "Hering",
+          "description": "Kalt geräuchert",
+          "price": "13,00 € / kg"
+        },
+        {
+          "name": "Makrele",
+          "description": "Kalt geräuchert",
+          "price": "18,00 € / kg"
+        },
+        {
+          "name": "Rotbarsch",
+          "description": "Heiß geräuchert",
+          "price": "16,00 € / kg"
+        },
+        {
+          "name": "Matjes in Öl",
+          "price": "15,00 € / kg"
+        }
+      ]
+    },
+    {
+      "id": "heissgetraenke",
+      "name": "Heißgetränke",
+      "subtitle": "Auch zum Mitnehmen",
+      "items": [
+        {
+          "name": "Filterkaffee",
+          "price": "2,00 €"
+        },
+        {
+          "name": "Kaffee Crema",
           "price": "2,50 €"
         },
         {
-          "name": "Softdrinks & Wasser (0,33 l)",
-          "description": "Cola, Fanta, Sprite, Apfelschorle oder Mineralwasser",
+          "name": "Cappuccino",
+          "price": "2,80 €"
+        },
+        {
+          "name": "Latte macchiato",
+          "price": "3,80 €"
+        },
+        {
+          "name": "Espresso",
+          "price": "2,10 €"
+        },
+        {
+          "name": "Doppelter Espresso",
+          "price": "3,30 €"
+        },
+        {
+          "name": "Kakao",
           "price": "2,60 €"
+        },
+        {
+          "name": "Tee",
+          "price": "2,30 €"
+        }
+      ]
+    },
+    {
+      "id": "softdrinks",
+      "name": "Softdrinks",
+      "subtitle": "Kaltgetränke",
+      "items": [
+        {
+          "name": "Cola / Fanta / Sprite",
+          "price": "1,50 €"
+        },
+        {
+          "name": "Uludağ",
+          "price": "1,50 €"
+        },
+        {
+          "name": "Red Bull",
+          "price": "2,00 €"
         }
       ]
     }
