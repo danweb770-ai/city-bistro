@@ -246,10 +246,39 @@ body {
   gap: 6px;
   background: var(--bg-warm);
   color: var(--ink-brown);
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.82rem;
+}
+
+.status-pill-btn {
+  text-decoration: none;
+  border: 1px solid #d9c8b4;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(75, 58, 50, 0.06);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.status-pill-btn:hover {
+  background: #eadecd;
+  border-color: var(--ink-brown);
+  transform: translateY(-1px);
+}
+
+.status-pill-btn:active {
+  transform: translateY(0);
+}
+
+.status-pill-btn:focus-visible {
+  outline: 2px solid var(--accent-red);
+  outline-offset: 2px;
+}
+
+.status-arrow {
+  font-size: 0.85rem;
+  line-height: 1;
+  opacity: 0.75;
 }
 
 .status-dot {
@@ -459,11 +488,25 @@ body {
 }
 
 .info-card {
+  display: flex;
+  flex-direction: column;
   background: var(--bg-card);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius);
   padding: 18px;
   box-shadow: var(--shadow-soft);
+  scroll-margin-top: 130px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.info-card.is-highlighted {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 0 3px rgba(137, 2, 34, 0.15), var(--shadow-soft);
+}
+
+.info-card .cta-row {
+  margin-top: auto;
+  padding-top: 10px;
 }
 
 .info-card h3 {
@@ -661,18 +704,23 @@ body {
   .menu-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px 28px;
+    gap: 4px 28px;
   }
 
-  .menu-item:last-child {
-    border-bottom: 1px dashed var(--border-soft);
-    padding-bottom: 12px;
+  .menu-list:has(> .menu-item:only-child) {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-item:last-child,
+  .menu-item:nth-last-child(2):nth-child(odd) {
+    border-bottom: none;
+    padding-bottom: 2px;
   }
 }
 
 /* ==========================================================================
    PC- / DESKTOP-ANSICHT (ab 1024px)
-   Querformat-Header, einzeilige Steuerleiste & aufgeschlagene 2-Spalten-Karte
+   Querformat-Header, bündige Steuerleiste & lückenloses 2-Spalten-Masonry
    ========================================================================== */
 @media (min-width: 1024px) {
   .bg-watermark {
@@ -690,11 +738,11 @@ body {
     align-items: center;
     text-align: left;
     gap: 28px;
-    padding: 36px 0 26px;
+    padding: 32px 0 24px;
   }
 
   .site-header:has(.header-copy) .brand-logo {
-    width: 168px;
+    width: 164px;
     margin-bottom: 0;
     flex-shrink: 0;
   }
@@ -705,39 +753,58 @@ body {
 
   .site-header:has(.header-copy) .quick-meta {
     justify-content: flex-start;
+    align-items: center;
   }
 
   .menu-controls {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 14px 0;
-    margin: 18px 0 24px;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 0;
+    margin: 16px 0 20px;
   }
 
   .category-tabs {
-    justify-content: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
     padding: 0;
   }
 
+  .category-tabs .tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 7px 11px;
+    font-size: 0.85rem;
+  }
+
   .search-wrap {
-    width: 290px;
+    width: 100%;
     max-width: none;
     margin: 0;
-    flex-shrink: 0;
   }
 
-  /* Aufgeschlagene Speisekarte: 2 Kategorie-Seiten nebeneinander */
-  #menu-container:not(.is-single) {
+  /* Lückenlose 2-Spalten-Speisekarte: Beide Spalten oben, seitlich und unten bündig */
+  #menu-container.is-two-col {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    align-items: start;
+    gap: 18px;
+    align-items: stretch;
   }
 
-  #menu-container:not(.is-single) .menu-section {
+  .menu-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .menu-col .menu-section {
     margin-bottom: 0;
+  }
+
+  #menu-container.is-two-col.is-balanced .menu-col > .menu-section:last-child {
+    flex: 1;
   }
 
   #menu-container .empty-state {
@@ -745,13 +812,36 @@ body {
   }
 
   /* Bei Auswahl einer einzelnen Kategorie: volle Breite + Gerichte 2-spaltig */
+  #menu-container.is-single .menu-section {
+    margin-bottom: 0;
+  }
+
   #menu-container.is-single .menu-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px 36px;
+    gap: 4px 36px;
+  }
+
+  #menu-container.is-single .menu-list:has(> .menu-item:only-child) {
+    grid-template-columns: 1fr;
+  }
+
+  #menu-container.is-single .menu-item:last-child,
+  #menu-container.is-single .menu-item:nth-last-child(2):nth-child(odd) {
+    border-bottom: none;
+    padding-bottom: 2px;
   }
 
   .menu-section {
-    padding: 28px 28px;
+    padding: 22px 24px;
+  }
+
+  .lunch-banner {
+    margin-top: 18px;
+  }
+
+  .info-grid {
+    gap: 18px;
+    margin-top: 18px;
   }
 }

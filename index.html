@@ -27,10 +27,16 @@
           <p class="tagline-script">Herzlich willkommen</p>
           <h1 class="site-title">Unsere Speisekarte</h1>
           <div class="quick-meta">
-            <span class="status-pill">
+            <a
+              href="#oeffnungszeiten"
+              class="status-pill status-pill-btn"
+              id="open-status-btn"
+              aria-label="Zu den Öffnungszeiten springen"
+            >
               <span class="status-dot" id="open-status-dot"></span>
               <span id="open-status-text">Öffnungszeiten</span>
-            </span>
+              <span class="status-arrow" aria-hidden="true">↓</span>
+            </a>
             <span>Wilhelm-Bockelmann-Str. 5/9 · 29633 Munster</span>
           </div>
         </div>
@@ -68,7 +74,7 @@
       </section>
 
       <section class="info-grid" id="kontakt">
-        <div class="info-card">
+        <div class="info-card" id="oeffnungszeiten">
           <h3>Öffnungszeiten</h3>
           <table class="hours-table">
             <tr>
